@@ -1,0 +1,20 @@
+{
+  "name": "web-audio-to-wav",
+  "version": "1.0.0",
+  "description": "Render Web Audio API synthesis code to WAV files offline.",
+  "main": "scripts/render.js",
+  "scripts": {
+    "render": "node scripts/render.js examples/sound-engine.manifest.json",
+    "validate": "node scripts/validate.js examples/sound-engine.manifest.json",
+    "render:out": "node scripts/render.js examples/sound-engine.manifest.json --out ./dist"
+  },
+  "dependencies": {
+    "web-audio-engine": "^0.13.3"
+  },
+  "optionalDependencies": {
+    "node-web-audio-api": "^2.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

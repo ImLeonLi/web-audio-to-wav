@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# 渲染产物（scripts/render.js 默认输出目录）
+output/
+dist/
+
+# 日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 环境变量与本地配置
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.screenshots/
+
+# 临时文件
+*.tmp
+*.temp

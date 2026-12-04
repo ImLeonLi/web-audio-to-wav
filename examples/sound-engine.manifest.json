@@ -1,0 +1,607 @@
+{
+  "name": "urbanpulse",
+  "engine": "auto",
+  "sampleRate": 44100,
+  "items": [
+    {
+      "name": "switch",
+      "filename": "switch.wav",
+      "duration": 0.15,
+      "loop": false,
+      "note": "playSwitch：triangle 920→280Hz，gain 0.14→0.001",
+      "graph": {
+        "nodes": [
+          { "id": "osc", "type": "oscillator", "wave": "triangle", "frequency": 920 },
+          { "id": "g", "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "osc", "to": "g" },
+          { "from": "g", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "osc", "param": "frequency", "events": [
+            { "t": 0, "type": "setValueAtTime", "v": 920 },
+            { "t": 0.045, "type": "exponentialRampToValueAtTime", "v": 280 }
+          ]},
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0, "type": "setValueAtTime", "v": 0.14 },
+            { "t": 0.05, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "osc", "t": 0 }],
+        "stops":  [{ "id": "osc", "t": 0.055 }]
+      }
+    },
+    {
+      "name": "yellow_tick_normal",
+      "filename": "yellow_tick_normal.wav",
+      "duration": 0.15,
+      "loop": false,
+      "note": "playYellowTick(false)：sine 880Hz",
+      "graph": {
+        "nodes": [
+          { "id": "osc", "type": "oscillator", "wave": "sine", "frequency": 880 },
+          { "id": "g", "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "osc", "to": "g" },
+          { "from": "g", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0, "type": "setValueAtTime", "v": 0.055 },
+            { "t": 0.06, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "osc", "t": 0 }],
+        "stops":  [{ "id": "osc", "t": 0.065 }]
+      }
+    },
+    {
+      "name": "yellow_tick_urgent",
+      "filename": "yellow_tick_urgent.wav",
+      "duration": 0.15,
+      "loop": false,
+      "note": "playYellowTick(true)：sine 1180Hz",
+      "graph": {
+        "nodes": [
+          { "id": "osc", "type": "oscillator", "wave": "sine", "frequency": 1180 },
+          { "id": "g", "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "osc", "to": "g" },
+          { "from": "g", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0, "type": "setValueAtTime", "v": 0.055 },
+            { "t": 0.06, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "osc", "t": 0 }],
+        "stops":  [{ "id": "osc", "t": 0.065 }]
+      }
+    },
+    {
+      "name": "combo_1",
+      "filename": "combo_1.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(1)：base 523.25Hz sine + 泛音 784.875Hz triangle",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 523.25 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 784.875 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" },
+          { "from": "gA",   "to": "destination" },
+          { "from": "oscB", "to": "gB" },
+          { "from": "gB",   "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [
+          { "id": "oscA", "t": 0 },
+          { "id": "oscB", "t": 0.035 }
+        ],
+        "stops": [
+          { "id": "oscA", "t": 0.34 },
+          { "id": "oscB", "t": 0.34 }
+        ]
+      }
+    },
+    {
+      "name": "combo_2",
+      "filename": "combo_2.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(2)：base 587.33Hz",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 587.33 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 880.995 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.035 }],
+        "stops":  [{ "id": "oscA", "t": 0.34 }, { "id": "oscB", "t": 0.34 }]
+      }
+    },
+    {
+      "name": "combo_3",
+      "filename": "combo_3.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(3)：base 659.25Hz",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 659.25 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 988.875 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.035 }],
+        "stops":  [{ "id": "oscA", "t": 0.34 }, { "id": "oscB", "t": 0.34 }]
+      }
+    },
+    {
+      "name": "combo_4",
+      "filename": "combo_4.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(4)：base 783.99Hz",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 783.99 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 1175.985 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.035 }],
+        "stops":  [{ "id": "oscA", "t": 0.34 }, { "id": "oscB", "t": 0.34 }]
+      }
+    },
+    {
+      "name": "combo_5",
+      "filename": "combo_5.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(5)：base 880Hz",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 880 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 1320 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.035 }],
+        "stops":  [{ "id": "oscA", "t": 0.34 }, { "id": "oscB", "t": 0.34 }]
+      }
+    },
+    {
+      "name": "combo_6",
+      "filename": "combo_6.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(6)：base 1046.5Hz",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 1046.5 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 1569.75 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.035 }],
+        "stops":  [{ "id": "oscA", "t": 0.34 }, { "id": "oscB", "t": 0.34 }]
+      }
+    },
+    {
+      "name": "combo_7",
+      "filename": "combo_7.wav",
+      "duration": 0.45,
+      "loop": false,
+      "note": "playCombo(7)：base 1174.66Hz",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine",     "frequency": 1174.66 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 1761.99 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,     "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.28,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.035, "type": "setValueAtTime", "v": 0.045 },
+            { "t": 0.33,  "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.035 }],
+        "stops":  [{ "id": "oscA", "t": 0.34 }, { "id": "oscB", "t": 0.34 }]
+      }
+    },
+    {
+      "name": "bus_pass",
+      "filename": "bus_pass.wav",
+      "duration": 0.3,
+      "loop": false,
+      "note": "playBusPass：440Hz 与 554.37Hz sine，第二个延迟 0.06s",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine", "frequency": 440 },
+          { "id": "oscB", "type": "oscillator", "wave": "sine", "frequency": 554.37 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 0.06 },
+            { "t": 0.14, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.06, "type": "setValueAtTime", "v": 0.06 },
+            { "t": 0.20, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "oscA", "t": 0 }, { "id": "oscB", "t": 0.06 }],
+        "stops":  [{ "id": "oscA", "t": 0.15 }, { "id": "oscB", "t": 0.21 }]
+      }
+    },
+    {
+      "name": "emergency_clear",
+      "filename": "emergency_clear.wav",
+      "duration": 0.5,
+      "loop": false,
+      "note": "playEmergencyClear：triangle 587.33/783.99/1046.5，间隔 0.07s",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "triangle", "frequency": 587.33 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 783.99 },
+          { "id": "oscC", "type": "oscillator", "wave": "triangle", "frequency": 1046.5 },
+          { "id": "gA",   "type": "gain", "gain": 1 },
+          { "id": "gB",   "type": "gain", "gain": 1 },
+          { "id": "gC",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" },
+          { "from": "oscC", "to": "gC" }, { "from": "gC", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.25, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.07, "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.32, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]},
+          { "node": "gC", "param": "gain", "events": [
+            { "t": 0.14, "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.39, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [
+          { "id": "oscA", "t": 0 },
+          { "id": "oscB", "t": 0.07 },
+          { "id": "oscC", "t": 0.14 }
+        ],
+        "stops": [
+          { "id": "oscA", "t": 0.27 },
+          { "id": "oscB", "t": 0.34 },
+          { "id": "oscC", "t": 0.41 }
+        ]
+      }
+    },
+    {
+      "name": "warning",
+      "filename": "warning.wav",
+      "duration": 0.3,
+      "loop": false,
+      "note": "playWarning：sawtooth 220→165Hz linearRamp，gain 0.07→0.001",
+      "graph": {
+        "nodes": [
+          { "id": "osc", "type": "oscillator", "wave": "sawtooth", "frequency": 220 },
+          { "id": "g",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "osc", "to": "g" },
+          { "from": "g",   "to": "destination" }
+        ],
+        "automation": [
+          { "node": "osc", "param": "frequency", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 220 },
+            { "t": 0.18, "type": "linearRampToValueAtTime", "v": 165 }
+          ]},
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0,   "type": "setValueAtTime", "v": 0.07 },
+            { "t": 0.2, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "osc", "t": 0 }],
+        "stops":  [{ "id": "osc", "t": 0.21 }]
+      }
+    },
+    {
+      "name": "crash",
+      "filename": "crash.wav",
+      "duration": 0.5,
+      "loop": false,
+      "note": "playCrash：sawtooth 150→42Hz exponentialRamp，gain 0.18→0.001",
+      "graph": {
+        "nodes": [
+          { "id": "osc", "type": "oscillator", "wave": "sawtooth", "frequency": 150 },
+          { "id": "g",   "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "osc", "to": "g" },
+          { "from": "g",   "to": "destination" }
+        ],
+        "automation": [
+          { "node": "osc", "param": "frequency", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 150 },
+            { "t": 0.35, "type": "exponentialRampToValueAtTime", "v": 42 }
+          ]},
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 0.18 },
+            { "t": 0.38, "type": "exponentialRampToValueAtTime", "v": 0.001 }
+          ]}
+        ],
+        "starts": [{ "id": "osc", "t": 0 }],
+        "stops":  [{ "id": "osc", "t": 0.4 }]
+      }
+    },
+    {
+      "name": "victory",
+      "filename": "victory.wav",
+      "duration": 0.8,
+      "loop": false,
+      "note": "playVictory：triangle [523.25,659.25,783.99,1046.5]，间隔 0.09s",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "triangle", "frequency": 523.25 },
+          { "id": "oscB", "type": "oscillator", "wave": "triangle", "frequency": 659.25 },
+          { "id": "oscC", "type": "oscillator", "wave": "triangle", "frequency": 783.99 },
+          { "id": "oscD", "type": "oscillator", "wave": "triangle", "frequency": 1046.5 },
+          { "id": "gA", "type": "gain", "gain": 1 },
+          { "id": "gB", "type": "gain", "gain": 1 },
+          { "id": "gC", "type": "gain", "gain": 1 },
+          { "id": "gD", "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" },
+          { "from": "oscC", "to": "gC" }, { "from": "gC", "to": "destination" },
+          { "from": "oscD", "to": "gD" }, { "from": "gD", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 0.1 },
+            { "t": 0.40, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.09, "type": "setValueAtTime", "v": 0.1 },
+            { "t": 0.49, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]},
+          { "node": "gC", "param": "gain", "events": [
+            { "t": 0.18, "type": "setValueAtTime", "v": 0.1 },
+            { "t": 0.58, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]},
+          { "node": "gD", "param": "gain", "events": [
+            { "t": 0.27, "type": "setValueAtTime", "v": 0.1 },
+            { "t": 0.67, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]}
+        ],
+        "starts": [
+          { "id": "oscA", "t": 0 },
+          { "id": "oscB", "t": 0.09 },
+          { "id": "oscC", "t": 0.18 },
+          { "id": "oscD", "t": 0.27 }
+        ],
+        "stops": [
+          { "id": "oscA", "t": 0.42 },
+          { "id": "oscB", "t": 0.51 },
+          { "id": "oscC", "t": 0.60 },
+          { "id": "oscD", "t": 0.69 }
+        ]
+      }
+    },
+    {
+      "name": "defeat",
+      "filename": "defeat.wav",
+      "duration": 0.85,
+      "loop": false,
+      "note": "playDefeat：sine [392,349.23,311.13,261.63]，间隔 0.12s",
+      "graph": {
+        "nodes": [
+          { "id": "oscA", "type": "oscillator", "wave": "sine", "frequency": 392.0 },
+          { "id": "oscB", "type": "oscillator", "wave": "sine", "frequency": 349.23 },
+          { "id": "oscC", "type": "oscillator", "wave": "sine", "frequency": 311.13 },
+          { "id": "oscD", "type": "oscillator", "wave": "sine", "frequency": 261.63 },
+          { "id": "gA", "type": "gain", "gain": 1 },
+          { "id": "gB", "type": "gain", "gain": 1 },
+          { "id": "gC", "type": "gain", "gain": 1 },
+          { "id": "gD", "type": "gain", "gain": 1 }
+        ],
+        "connections": [
+          { "from": "oscA", "to": "gA" }, { "from": "gA", "to": "destination" },
+          { "from": "oscB", "to": "gB" }, { "from": "gB", "to": "destination" },
+          { "from": "oscC", "to": "gC" }, { "from": "gC", "to": "destination" },
+          { "from": "oscD", "to": "gD" }, { "from": "gD", "to": "destination" }
+        ],
+        "automation": [
+          { "node": "gA", "param": "gain", "events": [
+            { "t": 0,    "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.35, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]},
+          { "node": "gB", "param": "gain", "events": [
+            { "t": 0.12, "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.47, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]},
+          { "node": "gC", "param": "gain", "events": [
+            { "t": 0.24, "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.59, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]},
+          { "node": "gD", "param": "gain", "events": [
+            { "t": 0.36, "type": "setValueAtTime", "v": 0.09 },
+            { "t": 0.71, "type": "exponentialRampToValueAtTime", "v": 0.001 } ]}
+        ],
+        "starts": [
+          { "id": "oscA", "t": 0 },
+          { "id": "oscB", "t": 0.12 },
+          { "id": "oscC", "t": 0.24 },
+          { "id": "oscD", "t": 0.36 }
+        ],
+        "stops": [
+          { "id": "oscA", "t": 0.37 },
+          { "id": "oscB", "t": 0.49 },
+          { "id": "oscC", "t": 0.61 },
+          { "id": "oscD", "t": 0.73 }
+        ]
+      }
+    },
+    {
+      "name": "ambient_siren",
+      "filename": "ambient_siren.wav",
+      "duration": 1.8182,
+      "loop": true,
+      "note": "警笛常驻。原代码 gain 常态 0.0001（由 updateAmbient 动态调），此处取 0.03 作为正常可听音量。LFO 1.65Hz × 3 周期 = 1.8182s，保证首尾对齐。",
+      "engine": "node-web-audio-api",
+      "graph": {
+        "nodes": [
+          { "id": "carrier", "type": "oscillator", "wave": "triangle", "frequency": 660 },
+          { "id": "lfo",     "type": "oscillator", "wave": "sine",     "frequency": 1.65 },
+          { "id": "lfoGain", "type": "gain", "gain": 175 },
+          { "id": "filter",  "type": "biquadFilter", "filterType": "lowpass", "frequency": 1350 },
+          { "id": "g",       "type": "gain", "gain": 0.03 }
+        ],
+        "connections": [
+          { "from": "lfo",     "to": "lfoGain" },
+          { "from": "lfoGain", "to": "carrier.frequency" },
+          { "from": "carrier", "to": "filter" },
+          { "from": "filter",  "to": "g" },
+          { "from": "g",       "to": "destination" }
+        ],
+        "automation": [
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0, "type": "setValueAtTime", "v": 0.03 } ]}
+        ],
+        "starts": [
+          { "id": "carrier", "t": 0 },
+          { "id": "lfo",     "t": 0 }
+        ],
+        "stops": [
+          { "id": "carrier", "t": 1.8182 },
+          { "id": "lfo",     "t": 1.8182 }
+        ]
+      }
+    },
+    {
+      "name": "ambient_congestion",
+      "filename": "ambient_congestion.wav",
+      "duration": 1.0,
+      "loop": true,
+      "note": "拥堵嗡鸣常驻。原代码 gain 常态 0.0001，此处取 0.03。68Hz × 1s = 68 个整周期。",
+      "graph": {
+        "nodes": [
+          { "id": "osc", "type": "oscillator", "wave": "sine", "frequency": 68 },
+          { "id": "g",   "type": "gain", "gain": 0.03 }
+        ],
+        "connections": [
+          { "from": "osc", "to": "g" },
+          { "from": "g",   "to": "destination" }
+        ],
+        "automation": [
+          { "node": "g", "param": "gain", "events": [
+            { "t": 0, "type": "setValueAtTime", "v": 0.03 } ]}
+        ],
+        "starts": [{ "id": "osc", "t": 0 }],
+        "stops":  [{ "id": "osc", "t": 1.0 }]
+      }
+    }
+  ]
+}

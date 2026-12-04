@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "web-audio-to-wav manifest",
+  "type": "object",
+  "required": ["items"],
+  "properties": {
+    "name": { "type": "string" },
+    "engine": {
+      "type": "string",
+      "enum": ["auto", "node-web-audio-api", "web-audio-engine"],
+      "default": "auto"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "filename", "duration", "graph"],
+        "properties": {
+          "name": { "type": "string" },
+          "filename": { "type": "string" },
+          "duration": { "type": "number", "exclusiveMinimum": 0 },
+          "loop": { "type": "boolean", "default": false },
+          "engine": {
+            "type": "string",
+            "enum": ["node-web-audio-api", "web-audio-engine"]
+          },
+          "skipped": { "type": "boolean", "default": false },
+          "reason": { "type": "string" },
+          "note": { "type": "string" },
+          "graph": {
+            "type": "object",
+            "required": ["nodes", "connections"],
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "type"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "type": {
+                      "type": "string",
+                      "enum": ["oscillator", "gain", "biquadFilter", "constantSource"]
+                    },
+                    "wave": {
+                      "type": "string",
+                      "enum": ["sine", "square", "sawtooth", "triangle"]
+                    },
+                    "frequency": { "type": "number" },
+                    "detune": { "type": "number" },
+                    "gain": { "type": "number" },
+                    "filterType": {
+                      "type": "string",
+                      "enum": ["lowpass", "highpass", "bandpass", "lowshelf",
+                               "highshelf", "peaking", "notch", "allpass"]
+                    },
+                    "Q": { "type": "number" },
+                    "offset": { "type": "number" }
+                  }
+                }
+              },
+              "connections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["from", "to"],
+                  "properties": {
+                    "from": { "type": "string" },
+                    "to": { "type": "string" }
+                  }
+                }
+              },
+              "automation": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["node", "param", "events"],
+                  "properties": {
+                    "node": { "type": "string" },
+                    "param": { "type": "string" },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["t", "type"],
+                        "properties": {
+                          "t": { "type": "number", "minimum": 0 },
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "setValueAtTime",
+                              "linearRampToValueAtTime",
+                              "exponentialRampToValueAtTime",
+                              "setTargetAtTime"
+                            ]
+                          },
+                          "v": { "type": "number" },
+                          "tc": { "type": "number" }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "starts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "t": { "type": "number", "default": 0 }
+                  }
+                }
+              },
+              "stops": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "t": { "type": "number" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
